@@ -48,3 +48,12 @@ Test: all edge value pairs x all ops, all 32 shift amounts, 20,000 random per op
 - If you read a register on the same cycle it is written, you get the OLD value (the new one appears next cycle). The single-cycle KernCore will work with that.
 - Registers start at 0 (initial block). On the FPGA that becomes the power-up value.
 Test: model of 32 numbers in the testbench; check both read ports against it every cycle with edge cases + 50,000 random cycles.
+
+# Milestone 2, step 3: instruction decoder
+Input: one 32-bit RISC-V instruction. Output: which registers (rs1, rs2, rd), the constant (imm, rebuilt from scattered bits
+and sign-extended), the ALU op, and control switches (reg_write, mem_read, mem_write, branch, jal, jalr, alu_a_pc, alu_b_imm, wb_sel).
+Anything that is not a valid RV32I instruction sets `illegal` and turns every control switch off (safe NOP).
+ECALL/EBREAK/CSR are not part of this core yet, so they count as illegal. FENCE is a NOP.
+Test: a Python script encodes thousands of valid instructions (all 37 RV32I forms, random fields + extreme constants)
+plus random and bit-flipped words (illegal ones), computes the expected decode with an independent Python model
+(the encoder is cross-checked against the real RISC-V assembler), and the Verilog testbench compares every field.

@@ -1,13 +1,13 @@
 # Progress
 
 ## Done
-- Milestone 0 complete. Half adder (4/4), full adder (8/8), 32-bit adder (10,076), ALU (204,192), register file (102,320 checks) all pass in Icarus. Visuals in docs/*_visual.html.
+- Milestone 0 complete. All unit tests pass in Icarus: half adder (4), full adder (8), 32-bit adder (10,076), ALU (204,192), register file (102,320), decoder (87,103 vectors). Run all with tools/run_tests.sh. Visuals in docs/*_visual.html.
 - Repo created; old editor source copied to `old/editor/` (read-only reference).
 - Analysis of old editor: written in C (not assembly), ~460 lines for the editor, gap buffer text in memory. Needs only: key input, screen output, file load/save.
 - Folder layout created (`rtl/ tb/ sw/ docs/`).
 
 ## Next
-- Milestone 1 complete (adders). Milestone 2: ALU and register file done (simulation). Next: instruction decoder, then KernCore (each needs approval).
+- Milestone 1 complete (adders). Milestone 2: ALU, register file, decoder done (simulation). Next: KernCore (single-cycle RV32I), then milestone 3 RISC-V instruction tests.
 
 ## Known problems / open questions
 - No `old/os`: the Eee PC OS ran from USB sticks and has no version number. Milestone 7 will need that code or a rewrite.
@@ -32,3 +32,12 @@
 - Reads are instant (combinational); writing happens on the rising clock edge. Reading a register in the same cycle it is written gives the OLD value (no bypass). KernCore must be built with that in mind.
 - Registers start at 0 via an `initial` block; whether the FPGA keeps that at power-up is not checked yet.
 - On the FPGA the 32x32 register array may be built from flip-flops or block RAM; the Gowin tool decides, not checked yet.
+
+## Autonomy note (2026-12-04)
+- Zzamis said "do all the next tasks till the next big thing": decoder, KernCore, and RISC-V instruction tests (milestone 3) go ahead without asking after each step. Stop at milestone 4 (editor port) for a fresh go.
+- RISC-V GCC (gcc-riscv64-unknown-elf 13.2.0, apt) installed on the cloud workspace for milestone 3 (covered by the earlier "install on cloud" answer; tell Zzamis if not wanted).
+
+## Notes on the decoder
+- ECALL, EBREAK, CSR instructions and FENCE.I are "illegal" (not implemented); FENCE is a no-op. This is deliberate for a bare RV32I core.
+- Test vectors are made by tools/gen_decoder_vectors.py from an independent Python model (tools/rvmodel.py); the Python encoder is cross-checked against the real assembler by tools/check_encoder.py.
+- tools/run_tests.sh runs every test (about 1 minute, mostly the ALU).
