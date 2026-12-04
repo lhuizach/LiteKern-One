@@ -39,3 +39,12 @@ Anything else gives 0.
 Shifts: built from 5 stages (shift by 1, 2, 4, 8, 16), each switched on or off by one bit of the shift amount ("barrel shifter").
 Shift left = reverse the bits, shift right, reverse again.
 Test: all edge value pairs x all ops, all 32 shift amounts, 20,000 random per op, checked against Verilog's own operators.
+
+# Milestone 2, step 2: register file
+32 storage slots (x0..x31) of 32 bits each. A small, fast memory inside the CPU.
+- Two read ports (raddr1/rdata1, raddr2/rdata2): read two registers at once, no clock needed (instant).
+- One write port (we, waddr, wdata): writes on the rising clock edge, only when we = 1.
+- x0 is special in RISC-V: always reads 0, writes to it are thrown away.
+- If you read a register on the same cycle it is written, you get the OLD value (the new one appears next cycle). The single-cycle KernCore will work with that.
+- Registers start at 0 (initial block). On the FPGA that becomes the power-up value.
+Test: model of 32 numbers in the testbench; check both read ports against it every cycle with edge cases + 50,000 random cycles.

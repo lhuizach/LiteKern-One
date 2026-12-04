@@ -1,13 +1,13 @@
 # Progress
 
 ## Done
-- Milestone 0 complete. Half adder (4/4), full adder (8/8), 32-bit adder (10,076 checks), ALU (204,192 checks) all pass in Icarus. Visuals in docs/*_visual.html.
+- Milestone 0 complete. Half adder (4/4), full adder (8/8), 32-bit adder (10,076), ALU (204,192), register file (102,320 checks) all pass in Icarus. Visuals in docs/*_visual.html.
 - Repo created; old editor source copied to `old/editor/` (read-only reference).
 - Analysis of old editor: written in C (not assembly), ~460 lines for the editor, gap buffer text in memory. Needs only: key input, screen output, file load/save.
 - Folder layout created (`rtl/ tb/ sw/ docs/`).
 
 ## Next
-- Milestone 1 complete (adders). Milestone 2 step 1: ALU done (simulation). Next: register file, then instruction decoder, then KernCore (each needs approval).
+- Milestone 1 complete (adders). Milestone 2: ALU and register file done (simulation). Next: instruction decoder, then KernCore (each needs approval).
 
 ## Known problems / open questions
 - No `old/os`: the Eee PC OS ran from USB sticks and has no version number. Milestone 7 will need that code or a rewrite.
@@ -27,3 +27,8 @@
 - op code = {funct7[5], funct3} like RISC-V. Unused codes return 0. The ALU test takes about 55 seconds to run (204,192 checks).
 - ALU has no zero/flag outputs yet; branch compare logic will be decided with the decoder.
 - Plan file renamed to docs/plan.md (covers milestone 1 and the ALU).
+
+## Notes on the register file
+- Reads are instant (combinational); writing happens on the rising clock edge. Reading a register in the same cycle it is written gives the OLD value (no bypass). KernCore must be built with that in mind.
+- Registers start at 0 via an `initial` block; whether the FPGA keeps that at power-up is not checked yet.
+- On the FPGA the 32x32 register array may be built from flip-flops or block RAM; the Gowin tool decides, not checked yet.
