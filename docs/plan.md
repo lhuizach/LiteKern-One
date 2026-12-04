@@ -20,3 +20,22 @@ the last cout is the carry-out of the whole number. Result wraps around if it do
 Test: edge cases (0+0, all ones, overflow wrap, carry rippling through all 32 bits,
 single-bit cases for each position, cin on/off) plus 10,000 random pairs, all checked
 against Verilog's own {cout,sum} = a + b + cin. Then break a copy to prove the test can fail.
+
+# Milestone 2, step 1: ALU
+ALU = the CPU part that does the maths. Inputs a, b (32 bits) and op (4 bits, same as RISC-V: {funct7[5], funct3}).
+| op   | name | how |
+|------|------|-----|
+| 0000 | ADD  | a + b using adder32 |
+| 1000 | SUB  | a + (NOT b) + 1 using the same adder32 (two's complement trick) |
+| 0001 | SLL  | shift left by b[4:0] |
+| 0010 | SLT  | 1 if a < b as signed numbers: if signs differ, a is smaller when a is negative; else look at the sign of a-b |
+| 0011 | SLTU | 1 if a < b unsigned: a-b needs a borrow, i.e. the adder's carry-out is 0 |
+| 0100 | XOR  | bitwise |
+| 0101 | SRL  | shift right, fill with 0 |
+| 1101 | SRA  | shift right, fill with the sign bit |
+| 0110 | OR   | bitwise |
+| 0111 | AND  | bitwise |
+Anything else gives 0.
+Shifts: built from 5 stages (shift by 1, 2, 4, 8, 16), each switched on or off by one bit of the shift amount ("barrel shifter").
+Shift left = reverse the bits, shift right, reverse again.
+Test: all edge value pairs x all ops, all 32 shift amounts, 20,000 random per op, checked against Verilog's own operators.
