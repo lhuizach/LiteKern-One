@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Half adder: circuit, truth table and test waveform</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1c2333;line-height:1.5}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}.card{background:#f6f7fb;border-radius:12px;padding:14px 16px;overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #bbc;padding:6px 18px;text-align:center}th{background:#e8eaf6}
+.ok{color:#15803d;font-weight:600}</style></head><body>
+<h1>Half adder: how it looks</h1>
+<p>A half adder adds two single bits, <b>a</b> and <b>b</b>. It gives a <b>sum</b> bit and a <b>carry</b> bit (the carry is what you "carry over" when 1+1 = 10 in binary).</p>
+<h2>1. The circuit</h2><div class="card">
+<svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="15">
+<g fill="none" stroke="#223" stroke-width="2.5">
+<path d="M70 60 H150"/><path d="M70 170 H150"/>
+<path d="M100 60 V150 H150"/><path d="M120 170 V80 H150"/>
+<path d="M150 40 H200 Q250 40 250 70 Q250 100 200 100 H150 Q175 70 150 40Z" fill="#dbeafe"/>
+<path d="M250 70 H340"/>
+<path d="M150 130 H210 Q260 130 260 160 Q260 190 210 190 H150Z" fill="#ffedd5"/>
+<path d="M260 160 H340"/></g>
+<g fill="#223"><circle cx="100" cy="60" r="4"/><circle cx="120" cy="170" r="4"/></g>
+<text x="40" y="65">a</text><text x="40" y="175">b</text>
+<text x="170" y="75" fill="#1d4ed8" font-weight="bold">XOR</text><text x="170" y="165" fill="#c2410c" font-weight="bold">AND</text>
+<text x="350" y="75">sum</text><text x="350" y="165">carry</text>
+</svg>
+<p style="margin:4px 0 0">Blue gate (XOR): output is 1 when <i>exactly one</i> input is 1. Orange gate (AND): output is 1 only when <i>both</i> are 1. This is exactly what <code>rtl/half_adder.v</code> says.</p></div>
+<h2>2. The truth table</h2><table><tr><th>a</th><th>b</th><th>carry</th><th>sum</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+<p>Read the last row as 1 + 1 = binary <b>10</b>: carry 1, sum 0.</p>
+<h2>3. Waveform from the real test run</h2>
+<p>This picture was drawn from the actual simulation file (<code>half_adder.vcd</code>) made by Icarus Verilog. Time goes left to right; a line high means 1, low means 0. The testbench tries the four input pairs one after another.</p>
+<div class="card"><svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="14">
+<line x1="80.0" y1="10" x2="80.0" y2="290" stroke="#ccd" stroke-dasharray="3 4"/>
+<text x="165.0" y="314" text-anchor="middle" fill="#556">test 0: a=0 b=0</text>
+<line x1="250.0" y1="10" x2="250.0" y2="290" stroke="#ccd" stroke-dasharray="3 4"/>
+<text x="335.0" y="314" text-anchor="middle" fill="#556">test 1: a=0 b=1</text>
+<line x1="420.0" y1="10" x2="420.0" y2="290" stroke="#ccd" stroke-dasharray="3 4"/>
+<text x="505.0" y="314" text-anchor="middle" fill="#556">test 2: a=1 b=0</text>
+<line x1="590.0" y1="10" x2="590.0" y2="290" stroke="#ccd" stroke-dasharray="3 4"/>
+<text x="675.0" y="314" text-anchor="middle" fill="#556">test 3: a=1 b=1</text>
+<line x1="760.0" y1="10" x2="760.0" y2="290" stroke="#ccd" stroke-dasharray="3 4"/>
+<text x="8" y="53.0" fill="#1d4ed8" font-weight="bold">a</text>
+<polyline points="80.0,66 420.0,66 420.0,30 760.0,30" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="8" y="123.0" fill="#1d4ed8" font-weight="bold">b</text>
+<polyline points="80.0,136 250.0,136 250.0,100 420.0,100 420.0,136 590.0,136 590.0,100 760.0,100" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="8" y="193.0" fill="#c2410c" font-weight="bold">sum</text>
+<polyline points="80.0,206 250.0,206 250.0,170 590.0,170 590.0,206 760.0,206" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+<text x="8" y="263.0" fill="#c2410c" font-weight="bold">carry</text>
+<polyline points="80.0,276 590.0,276 590.0,240 760.0,240" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+</svg></div>
+<p class="ok">Test result: PASS, all 4 cases correct (simulation only, not on real hardware).</p>
+</body></html>

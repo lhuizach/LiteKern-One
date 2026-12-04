@@ -1,13 +1,13 @@
 # Progress
 
 ## Done
-- Milestone 0 complete. Half adder + testbench pass in Icarus (4/4 cases).
+- Milestone 0 complete. Half adder (4/4) and full adder (8/8) pass in Icarus. Visuals in docs/*_visual.html.
 - Repo created; old editor source copied to `old/editor/` (read-only reference).
 - Analysis of old editor: written in C (not assembly), ~460 lines for the editor, gap buffer text in memory. Needs only: key input, screen output, file load/save.
 - Folder layout created (`rtl/ tb/ sw/ docs/`).
 
 ## Next
-- Milestone 1 step 1 (half adder) done and committed. Next: full adder, then 32-bit adder (needs approval).
+- Milestone 1: half adder and full adder done (simulation tests pass). Next: 32-bit adder (needs approval).
 
 ## Known problems / open questions
 - No `old/os`: the Eee PC OS ran from USB sticks and has no version number. Milestone 7 will need that code or a rewrite.
