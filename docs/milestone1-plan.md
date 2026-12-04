@@ -13,3 +13,10 @@ Adds a, b and a carry-in (cin). Built from two half adders and an OR gate:
   cout = c1 OR c2
 Test: all 8 combinations of (a, b, cin), compared with Verilog's own a+b+cin.
 Then check the test can fail by breaking a copy of the design.
+
+## Step 3 plan: 32-bit adder
+Chain 32 full adders. Bit 0 gets cin from outside; each cout feeds the next bit's cin;
+the last cout is the carry-out of the whole number. Result wraps around if it does not fit in 32 bits.
+Test: edge cases (0+0, all ones, overflow wrap, carry rippling through all 32 bits,
+single-bit cases for each position, cin on/off) plus 10,000 random pairs, all checked
+against Verilog's own {cout,sum} = a + b + cin. Then break a copy to prove the test can fail.
