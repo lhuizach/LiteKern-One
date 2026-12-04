@@ -8,7 +8,7 @@ run() {  # name, command...
     local name="$1"; shift
     local out; out=$("$@" 2>&1)
     local last; last=$(echo "$out" | grep -E "PASS|FAILED|FAIL" | tail -1)
-    echo "$out" | grep -E "checks run|vectors:|mismatches|tests passed" | tail -1
+    echo "$out" | grep -E "checks run|vectors:|mismatches|passed," | tail -1
     printf '  %-14s %s\n' "$name" "${last:-NO RESULT}"
     echo "$last" | grep -q "^PASS" || fail=1
 }
@@ -22,5 +22,6 @@ run adder32     iv adder32     "rtl/half_adder.v rtl/full_adder.v rtl/adder32.v 
 run alu         iv alu         "rtl/half_adder.v rtl/full_adder.v rtl/adder32.v rtl/alu.v tb/alu_tb.v"
 run regfile     iv regfile     "rtl/regfile.v tb/regfile_tb.v"
 run decoder     iv decoder     "rtl/decoder.v tb/decoder_tb.v"
+run riscv-tests tools/run_riscv_tests.sh
 [ $fail = 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED"
 exit $fail

@@ -57,3 +57,14 @@ ECALL/EBREAK/CSR are not part of this core yet, so they count as illegal. FENCE 
 Test: a Python script encodes thousands of valid instructions (all 37 RV32I forms, random fields + extreme constants)
 plus random and bit-flipped words (illegal ones), computes the expected decode with an independent Python model
 (the encoder is cross-checked against the real RISC-V assembler), and the Verilog testbench compares every field.
+
+# Milestone 2, step 4: KernCore (single-cycle RV32I)
+One instruction per clock tick, all in one go: fetch -> decode -> read registers -> ALU -> memory -> write back -> next pc.
+Pieces already built and tested: decoder, register file, ALU (2 copies: one for the result, one to compare for branches), adder32 (pc+4 and pc+imm).
+Memory interface (the testbench / later the FPGA provides it):
+  imem_addr -> imem_data               instruction fetch (reads at once, no clock)
+  dmem_addr, dmem_wdata, dmem_wstrb, dmem_we -> dmem_rdata   data access, 32-bit words; 4 "byte strobes" say which bytes a store changes.
+The core itself picks the right byte/half out of a loaded word (sign or zero extending) and moves stored bytes into place.
+Not included on purpose: misaligned accesses (assumed aligned), interrupts, CSRs, ECALL/EBREAK (illegal flag only).
+Next pc: jal and taken branches = pc + imm; jalr = (rs1 + imm) with bit 0 cleared; otherwise pc + 4.
+Test (milestone 3): the official riscv-tests "rv32ui" suite, run in simulation, with a custom no-CSR test environment.
