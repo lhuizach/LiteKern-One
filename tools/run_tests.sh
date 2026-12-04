@@ -8,7 +8,7 @@ run() {  # name, command...
     local name="$1"; shift
     local out; out=$("$@" 2>&1)
     local last; last=$(echo "$out" | grep -E "PASS|FAILED|FAIL" | tail -1)
-    echo "$out" | grep -E "checks run|vectors:|mismatches|passed," | tail -1
+    echo "$out" | grep -E "checks run|vectors:|mismatches|passed,|instructions," | tail -1
     printf '  %-14s %s\n' "$name" "${last:-NO RESULT}"
     echo "$last" | grep -q "^PASS" || fail=1
 }
@@ -23,5 +23,11 @@ run alu         iv alu         "rtl/half_adder.v rtl/full_adder.v rtl/adder32.v 
 run regfile     iv regfile     "rtl/regfile.v tb/regfile_tb.v"
 run decoder     iv decoder     "rtl/decoder.v tb/decoder_tb.v"
 run riscv-tests tools/run_riscv_tests.sh
+build_kernedit() { make -s -C sw/kernedit && echo PASS || echo "FAILED (build)"; }
+buffer_test()   { gcc -O1 -Wall -Wextra -o build/buffer_test tests/buffer_test.c sw/kernedit/buffer.c && build/buffer_test; }
+run kernedit-build build_kernedit
+run gap-buffer  buffer_test
+run rv32i-only  python3 -I tests/check_rv32i_only.py build/kernedit/kernedit.elf
+run kernedit-e2e python3 -I tests/kernedit_e2e.py
 [ $fail = 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED"
 exit $fail

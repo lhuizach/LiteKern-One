@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KernEdit: how it looks</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1c2333;line-height:1.5}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}h3{font-size:1rem;margin:18px 0 2px}.shot p{margin:0 0 6px;color:#445}
+pre.term{background:#111;color:#ddd;font:12px/1.15 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:8px;overflow-x:auto;margin:0}
+pre.term i{font-style:normal}pre.term i.r{background:#ddd;color:#111}pre.term i.h{background:#2bb;color:#000}
+table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:5px 12px;text-align:left;font-size:14px}th{background:#e8eaf6}.ok{color:#15803d;font-weight:600}.card{background:#f6f7fb;border-radius:12px;padding:14px 16px}</style></head><body>
+<h1>KernEdit: how it looks</h1>
+<p><b>KernEdit</b> is your old text editor, ported to RISC-V and running with <b>no operating system</b> on a simulated RISC-V computer (QEMU). It talks to you through a serial port, like a very old terminal. Below are real screens, captured from the actual program while my test script typed into it.</p>
+<h2>1. Real screens</h2><div class="shot"><h3>1. Just started</h3><p>A fresh KernEdit: empty text, line number 1, "~" for lines past the end, help row, status bar.</p><pre class="term">   1                                                                            
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+<i class="r"> </i><i class="r">^</i><i class="r">S</i><i class="r"> </i><i class="r">S</i><i class="r">a</i><i class="r">v</i><i class="r">e</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">O</i><i class="r"> </i><i class="r">O</i><i class="r">p</i><i class="r">e</i><i class="r">n</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">Q</i><i class="r"> </i><i class="r">Q</i><i class="r">u</i><i class="r">i</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r">W</i><i class="r">e</i><i class="r">l</i><i class="r">c</i><i class="r">o</i><i class="r">m</i><i class="r">e</i><i class="r"> </i><i class="r">t</i><i class="r">o</i><i class="r"> </i><i class="r">K</i><i class="r">e</i><i class="r">r</i><i class="r">n</i><i class="r">E</i><i class="r">d</i><i class="r">i</i><i class="r">t</i><i class="r">.</i><i class="r"> </i><i class="r">T</i><i class="r">r</i><i class="r">y</i><i class="r">:</i><i class="r"> </i><i class="r">^</i><i class="r">O</i><i class="r"> </i><i class="r">r</i><i class="r">e</i><i class="r">a</i><i class="r">d</i><i class="r">m</i><i class="r">e</i><i class="r">.</i><i class="r">t</i><i class="r">x</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i>
+<i class="r"> </i><i class="r">[</i><i class="r">n</i><i class="r">o</i><i class="r"> </i><i class="r">n</i><i class="r">a</i><i class="r">m</i><i class="r">e</i><i class="r">]</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r">L</i><i class="r">n</i><i class="r"> </i><i class="r">1</i><i class="r"> </i><i class="r">C</i><i class="r">o</i><i class="r">l</i><i class="r"> </i><i class="r">1</i><i class="r"> </i><i class="r"> </i><i class="r">1</i><i class="r">L</i><i class="r"> </i></pre></div><div class="shot"><h3>2. After Ctrl+O, readme.txt</h3><p>Opened the built-in welcome file. The status bar shows the file name and "Ln 1 Col 1  12L".</p><pre class="term">   1 Welcome to KernEdit!                                                       
+   2                                                                            
+   3 This is the LiteKern text editor, running on a RISC-V machine              
+   4 with no operating system underneath.                                       
+   5                                                                            
+   6   Ctrl+S  save (asks for a name if the text has none)                      
+   7   Ctrl+O  open a file by name                                              
+   8   Ctrl+Q  quit                                                             
+   9                                                                            
+  10 Files live in memory only and are gone after a reset.                      
+  11                                                                            
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+<i class="r"> </i><i class="r">^</i><i class="r">S</i><i class="r"> </i><i class="r">S</i><i class="r">a</i><i class="r">v</i><i class="r">e</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">O</i><i class="r"> </i><i class="r">O</i><i class="r">p</i><i class="r">e</i><i class="r">n</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">Q</i><i class="r"> </i><i class="r">Q</i><i class="r">u</i><i class="r">i</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r">O</i><i class="r">p</i><i class="r">e</i><i class="r">n</i><i class="r">e</i><i class="r">d</i><i class="r"> </i><i class="r">r</i><i class="r">e</i><i class="r">a</i><i class="r">d</i><i class="r">m</i><i class="r">e</i><i class="r">.</i><i class="r">t</i><i class="r">x</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i>
+<i class="r"> </i><i class="r">r</i><i class="r">e</i><i class="r">a</i><i class="r">d</i><i class="r">m</i><i class="r">e</i><i class="r">.</i><i class="r">t</i><i class="r">x</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r">L</i><i class="r">n</i><i class="r"> </i><i class="r">1</i><i class="r"> </i><i class="r">C</i><i class="r">o</i><i class="r">l</i><i class="r"> </i><i class="r">1</i><i class="r"> </i><i class="r"> </i><i class="r">1</i><i class="r">1</i><i class="r">L</i><i class="r"> </i></pre></div><div class="shot"><h3>3. Edited</h3><p>Moved down 3 lines, End, typed some text. The status bar shows [+] (unsaved changes) and the cursor position.</p><pre class="term">   1 Welcome to KernEdit!                                                       
+   2                                                                            
+   3 This is the LiteKern text editor, running on a RISC-V machine              
+   4 with no operating system underneath. &lt;- I typed this                       
+   5                                                                            
+   6   Ctrl+S  save (asks for a name if the text has none)                      
+   7   Ctrl+O  open a file by name                                              
+   8   Ctrl+Q  quit                                                             
+   9                                                                            
+  10 Files live in memory only and are gone after a reset.                      
+  11                                                                            
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+<i class="r"> </i><i class="r">^</i><i class="r">S</i><i class="r"> </i><i class="r">S</i><i class="r">a</i><i class="r">v</i><i class="r">e</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">O</i><i class="r"> </i><i class="r">O</i><i class="r">p</i><i class="r">e</i><i class="r">n</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">Q</i><i class="r"> </i><i class="r">Q</i><i class="r">u</i><i class="r">i</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i>
+<i class="r"> </i><i class="r">r</i><i class="r">e</i><i class="r">a</i><i class="r">d</i><i class="r">m</i><i class="r">e</i><i class="r">.</i><i class="r">t</i><i class="r">x</i><i class="r">t</i><i class="r"> </i><i class="r">[</i><i class="r">+</i><i class="r">]</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r">L</i><i class="r">n</i><i class="r"> </i><i class="r">4</i><i class="r"> </i><i class="r">C</i><i class="r">o</i><i class="r">l</i><i class="r"> </i><i class="r">5</i><i class="r">3</i><i class="r"> </i><i class="r"> </i><i class="r">1</i><i class="r">1</i><i class="r">L</i><i class="r"> </i></pre></div><div class="shot"><h3>4. Saving a new text</h3><p>A new text has no name yet, so Ctrl+S turns the status bar into a prompt asking for one.</p><pre class="term">   1 My first note                                                              
+   2 written in KernEdit                                                        
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+<i class="r"> </i><i class="r">^</i><i class="r">S</i><i class="r"> </i><i class="r">S</i><i class="r">a</i><i class="r">v</i><i class="r">e</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">O</i><i class="r"> </i><i class="r">O</i><i class="r">p</i><i class="r">e</i><i class="r">n</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">Q</i><i class="r"> </i><i class="r">Q</i><i class="r">u</i><i class="r">i</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i>
+<i class="r"> </i><i class="r">S</i><i class="r">a</i><i class="r">v</i><i class="r">e</i><i class="r"> </i><i class="r">a</i><i class="r">s</i><i class="r">:</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i></pre></div><div class="shot"><h3>5. Saved</h3><p>Saved into the in-memory file store: the name is in the status bar, "[+]" is gone, and the help row says how many bytes were saved.</p><pre class="term">   1 My first note                                                              
+   2 written in KernEdit                                                        
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+     ~                                                                          
+<i class="r"> </i><i class="r">^</i><i class="r">S</i><i class="r"> </i><i class="r">S</i><i class="r">a</i><i class="r">v</i><i class="r">e</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">O</i><i class="r"> </i><i class="r">O</i><i class="r">p</i><i class="r">e</i><i class="r">n</i><i class="r"> </i><i class="r"> </i><i class="r">^</i><i class="r">Q</i><i class="r"> </i><i class="r">Q</i><i class="r">u</i><i class="r">i</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r">S</i><i class="r">a</i><i class="r">v</i><i class="r">e</i><i class="r">d</i><i class="r"> </i><i class="r">3</i><i class="r">3</i><i class="r"> </i><i class="r">b</i><i class="r">y</i><i class="r">t</i><i class="r">e</i><i class="r">s</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i>
+<i class="r"> </i><i class="r">n</i><i class="r">o</i><i class="r">t</i><i class="r">e</i><i class="r">s</i><i class="r">.</i><i class="r">t</i><i class="r">x</i><i class="r">t</i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r"> </i><i class="r">L</i><i class="r">n</i><i class="r"> </i><i class="r">2</i><i class="r"> </i><i class="r">C</i><i class="r">o</i><i class="r">l</i><i class="r"> </i><i class="r">2</i><i class="r">0</i><i class="r"> </i><i class="r"> </i><i class="r">2</i><i class="r">L</i><i class="r"> </i></pre></div>
+<h2>2. What came over from the old editor, and what changed</h2><div class="card"><table><tr><th>Old editor (x86 PC)</th><th>KernEdit (RISC-V)</th></tr>
+<tr><td>Gap buffer (the text kept in memory)</td><td>The same code, only the include lines changed</td></tr>
+<tr><td>Draws straight into PC video memory</td><td>Draws into a copy of the screen; only changed characters are sent over the serial port as terminal codes</td></tr>
+<tr><td>PS/2 keyboard scan codes</td><td>Serial bytes; arrows and Home/End/Delete/PgUp/PgDn arrive as <code>ESC [ ...</code> codes</td></tr>
+<tr><td>FAT32 files on disk</td><td>A tiny in-memory file store (8 files, lost on reset)</td></tr>
+<tr><td>Kernel: GDT, IDT, paging, timer ...</td><td>None: 12 lines of start code set the stack, then the editor runs</td></tr>
+<tr><td>Quit threw away unsaved text</td><td>Asks for a second Ctrl+Q if there are unsaved changes (same for Ctrl+O)</td></tr>
+<tr><td>Long lines ran off the screen</td><td>The view scrolls sideways</td></tr></table></div>
+<h2>3. Tests (all real runs)</h2><div class="card"><table><tr><th>Test</th><th>Result</th></tr>
+<tr><td>Gap buffer on a PC, 300,000 random operations compared with a simple reference</td><td class="ok">778,527 checks, 0 errors</td></tr>
+<tr><td>Whole editor in QEMU: a script types keys and checks the screen (typing, moving, scrolling, long lines, save, open, quit, pasting 12 KB, full buffer)</td><td class="ok">56 of 56 checks pass</td></tr>
+<tr><td>Machine-code check: only base RV32I instructions, so KernCore can run it</td><td class="ok">2,301 instructions, 22 kinds, none outside RV32I</td></tr></table>
+<p style="margin:10px 0 0"><b>Tests can fail:</b> I broke the gap buffer 7 ways and the editor 8 ways (swapped arrow keys, a wrong column number, a lost byte on save, no unsaved-changes warning, ...). Every broken copy was caught.</p></div>
+<p><b>Not yet done:</b> this only ran in QEMU on a simulated machine (the cloud workspace), not on KernCore. Running it on KernCore is milestone 6. Pressing Esc alone waits a moment before it counts (to tell it apart from an arrow key).</p>
+</body></html>

@@ -1,13 +1,13 @@
 # Progress
 
 ## Done
-- All tests pass in Icarus (run tools/run_tests.sh, about 2.5 minutes): half adder (4), full adder (8), 32-bit adder (10,076), ALU (204,192), register file (102,320), decoder (87,103 vectors), riscv-tests rv32ui 41 of 41 run + my extra test. Visuals in docs/*_visual.html.
+- All tests pass in Icarus (run tools/run_tests.sh, about 2.5 minutes): half adder (4), full adder (8), 32-bit adder (10,076), ALU (204,192), register file (102,320), decoder (87,103 vectors), riscv-tests rv32ui 41 of 41 run + my extra test, gap buffer (778,527 checks), KernEdit end to end in QEMU (56 checks), RV32I-only check of the KernEdit binary. Visuals in docs/*_visual.html.
 - Repo created; old editor source copied to `old/editor/` (read-only reference).
 - Analysis of old editor: written in C (not assembly), ~460 lines for the editor, gap buffer text in memory. Needs only: key input, screen output, file load/save.
 - Folder layout created (`rtl/ tb/ sw/ docs/`).
 
 ## Next
-- Milestones 0-3 complete in simulation: adders, ALU, register file, decoder, KernCore (single-cycle RV32I), official rv32ui tests. Next: milestone 4 (port the editor to RISC-V, KernEdit, in QEMU) - needs a fresh go from Zzamis.
+- Milestones 0-4 complete. 0-3 in simulation (adders, ALU, register file, decoder, KernCore, official rv32ui tests); 4: KernEdit (the editor, in C, RV32I only) runs bare-metal in QEMU (cloud workspace). Next: milestone 5 (blink an LED on the board, then "hello" from KernCore) - needs a fresh go and hardware questions (do you own the Tang Nano 20K? Gowin EDA?).
 
 ## Known problems / open questions
 - No `old/os`: the Eee PC OS ran from USB sticks and has no version number. Milestone 7 will need that code or a rewrite.
@@ -50,3 +50,12 @@
 - Test runs need the network once to fetch riscv-tests into build/ (not committed).
 - Simulation only. Not checked on the FPGA: speed (the 32-bit ripple adders in series make a long path, so the maximum clock may be low), size, or the 8 MB memory. This is for milestone 5.
 - Possible later cleanups: the second ALU copy for branch compares is simple but wasteful; the ripple-carry adders can be swapped for faster ones if the FPGA timing needs it.
+
+## Notes on KernEdit (milestone 4)
+- Code in sw/kernedit/ (C, built with riscv64-unknown-elf-gcc -march=rv32i). Run: qemu-system-riscv32 -machine virt -nographic -bios none -kernel build/kernedit/kernedit.elf. See sw/kernedit/README.md.
+- Tested only in QEMU in the cloud workspace (QEMU 8.2.2, installed there). Zzamis has not run it on their own PC yet; a built copy is shared in the project files.
+- Differences from the old editor: serial terminal instead of VGA memory; in-memory file store (8 files, 32 KB each, lost on reset) instead of FAT32; save asks for a name when there is none; Ctrl+Q / Ctrl+O ask for a second press if there are unsaved changes; long lines scroll sideways; BUFFER_MAX is 32 KB (old: 64 KB).
+- Esc alone is detected by a short wait loop (no timer yet); the wait length is counted in loops, so it will need tuning on KernCore.
+- All hardware access is in hal.h / hal_qemu_virt.c. Milestone 6 needs a KernCore hal file (serial port) and a linker script for KernCore memory.
+- My first versions of seven checks in tests/kernedit_e2e.py had wrong expected values (line-number alignment, byte counts: my counting mistakes, verified by hand); I corrected the expectations, the editor was right. The RV32I-only check had a bug (matched zero instructions and passed); fixed and made to fail if it finds none.
+- Memory use: roughly 350 KB of RAM (editor buffer 32 KB, file copy 32 KB, file store 8 x 32 KB, stack 16 KB). On the FPGA this must fit in the 8 MB board RAM: fine.
