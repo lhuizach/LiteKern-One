@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiteKern One: simulation running</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#222;--mut:#666;--acc:#1f6f8b;--hi:#fde68a;--line:#d9d6cc}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1a;--card:#262624;--ink:#eee;--mut:#aaa;--acc:#6cc3dd;--hi:#5b4b0a;--line:#444}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:1.4em 0 .3em}
+.warn{background:var(--hi);border-radius:8px;padding:10px 14px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse}td,th{padding:3px 10px;text-align:left}
+.reg{display:inline-block;min-width:90px;padding:6px 10px;margin:3px;border:1px solid var(--line);border-radius:8px}
+.reg b{display:block;font-size:1.4rem}
+.chg{background:var(--hi)}
+.prog td{font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+.prog tr.cur{background:var(--hi)}
+svg{width:100%;height:auto;display:block}
+#term{background:#111;color:#ddd;font:13px/1.25 ui-monospace,Consolas,monospace;padding:8px;border-radius:8px;overflow-x:auto;white-space:pre;min-height:25em}
+#term .rv{background:#ddd;color:#111}#term .cur{background:#4ade80;color:#000}
+.small{color:var(--mut);font-size:.9rem}
+</style></head><body><main>
+<h1>Seeing LiteKern One run</h1>
+<div class="warn"><b>Simulation only.</b> Nothing here is on real hardware. Part 1 is KernCore (the CPU) running inside a computer simulator (Icarus Verilog). Part 2 is KernEdit running inside QEMU, a pretend RISC-V computer, not on KernCore yet. These are recordings of real test runs, not mock-ups.</div>
+
+<h2>Part 1: KernCore running a tiny program</h2>
+<p>The program adds up 5+4+3+2+1 and stores the answer (15) in memory. The CPU does <b>one instruction on each tick of its clock</b>. Press Next to go one tick at a time.</p>
+<div class="card">
+ <div class="ctl"><button id="b0">⏮ Start</button><button id="b1">◀ Back</button><button id="b2">Next ▶</button><button id="bp">▶ Play</button><span id="stepno" class="small"></span></div>
+ <div id="say" style="font-size:1.1rem;margin:6px 0"></div>
+ <div><span class="reg" id="rpc">PC<b></b><span class="small">where we are in the program</span></span><span class="reg" id="rx1">x1<b></b><span class="small">countdown</span></span><span class="reg" id="rx2">x2<b></b><span class="small">running total</span></span></div>
+ <div class="small" id="mem" style="margin-top:6px"></div>
+</div>
+<div class="card"><b>Waveform</b> <span class="small">(time goes left to right, one column per clock tick; the yellow column is the tick you are on)</span><div id="wave"></div></div>
+<div class="card"><b>The program</b><table class="prog" id="prog"></table></div>
+
+<h2>Part 2: KernEdit running in QEMU</h2>
+<p>These are the real screens KernEdit sent over its serial port while the test script typed keys into it. Press Next to see each step.</p>
+<div class="card">
+ <div class="ctl"><button id="k1">◀ Back</button><button id="k2">Next ▶</button><button id="kp">▶ Play</button><span id="kno" class="small"></span></div>
+ <div id="klab" style="font-size:1.1rem;margin:6px 0"></div>
+ <div id="term"></div>
+</div>
+<p class="small">What this shows: the CPU design and the editor program both work in simulation. What it does not show: KernEdit running on KernCore (milestone 6), or anything on a real board.</p>
+</main>
+<script>
+const S=[{"n": 0, "pc": 0, "hex": "00500093", "pre": [0, 0], "taken": false, "asm": "li x1, 5", "post": [5, 0], "say": "Put the number 5 into x1 (our countdown).", "npc": 4}, {"n": 1, "pc": 4, "hex": "00000113", "pre": [5, 0], "taken": false, "asm": "li x2, 0", "post": [5, 0], "say": "Put 0 into x2 (our running total).", "npc": 8}, {"n": 2, "pc": 8, "hex": "00110133", "pre": [5, 0], "taken": false, "asm": "add x2, x2, x1", "post": [5, 5], "say": "Add x1 onto the total x2.", "npc": 12}, {"n": 3, "pc": 12, "hex": "fff08093", "pre": [5, 5], "taken": false, "asm": "addi x1, x1, -1", "post": [4, 5], "say": "Take 1 off the countdown x1.", "npc": 16}, {"n": 4, "pc": 16, "hex": "fe009ce3", "pre": [4, 5], "taken": true, "asm": "bne x1, x0, loop", "post": [4, 5], "say": "Is x1 zero yet? No, it is 4, so jump back to the loop at address 8.", "npc": 8}, {"n": 5, "pc": 8, "hex": "00110133", "pre": [4, 5], "taken": false, "asm": "add x2, x2, x1", "post": [4, 9], "say": "Add x1 onto the total x2.", "npc": 12}, {"n": 6, "pc": 12, "hex": "fff08093", "pre": [4, 9], "taken": false, "asm": "addi x1, x1, -1", "post": [3, 9], "say": "Take 1 off the countdown x1.", "npc": 16}, {"n": 7, "pc": 16, "hex": "fe009ce3", "pre": [3, 9], "taken": true, "asm": "bne x1, x0, loop", "post": [3, 9], "say": "Is x1 zero yet? No, it is 3, so jump back to the loop at address 8.", "npc": 8}, {"n": 8, "pc": 8, "hex": "00110133", "pre": [3, 9], "taken": false, "asm": "add x2, x2, x1", "post": [3, 12], "say": "Add x1 onto the total x2.", "npc": 12}, {"n": 9, "pc": 12, "hex": "fff08093", "pre": [3, 12], "taken": false, "asm": "addi x1, x1, -1", "post": [2, 12], "say": "Take 1 off the countdown x1.", "npc": 16}, {"n": 10, "pc": 16, "hex": "fe009ce3", "pre": [2, 12], "taken": true, "asm": "bne x1, x0, loop", "post": [2, 12], "say": "Is x1 zero yet? No, it is 2, so jump back to the loop at address 8.", "npc": 8}, {"n": 11, "pc": 8, "hex": "00110133", "pre": [2, 12], "taken": false, "asm": "add x2, x2, x1", "post": [2, 14], "say": "Add x1 onto the total x2.", "npc": 12}, {"n": 12, "pc": 12, "hex": "fff08093", "pre": [2, 14], "taken": false, "asm": "addi x1, x1, -1", "post": [1, 14], "say": "Take 1 off the countdown x1.", "npc": 16}, {"n": 13, "pc": 16, "hex": "fe009ce3", "pre": [1, 14], "taken": true, "asm": "bne x1, x0, loop", "post": [1, 14], "say": "Is x1 zero yet? No, it is 1, so jump back to the loop at address 8.", "npc": 8}, {"n": 14, "pc": 8, "hex": "00110133", "pre": [1, 14], "taken": false, "asm": "add x2, x2, x1", "post": [1, 15], "say": "Add x1 onto the total x2.", "npc": 12}, {"n": 15, "pc": 12, "hex": "fff08093", "pre": [1, 15], "taken": false, "asm": "addi x1, x1, -1", "post": [0, 15], "say": "Take 1 off the countdown x1.", "npc": 16}, {"n": 16, "pc": 16, "hex": "fe009ce3", "pre": [0, 15], "taken": false, "asm": "bne x1, x0, loop", "post": [0, 15], "say": "Is x1 zero yet? Yes, it is 0, so do NOT jump: carry on to the next line.", "npc": 20}, {"n": 17, "pc": 20, "hex": "40000193", "pre": [0, 15], "taken": false, "asm": "li x3, 0x400", "post": [0, 15], "say": "Put the address 0x400 into x3.", "npc": 24}, {"n": 18, "pc": 24, "hex": "0021a023", "pre": [0, 15], "taken": false, "asm": "sw x2, 0(x3)", "post": [0, 15], "say": "Write the total from x2 into memory at address 0x400.", "npc": 28}, {"n": 19, "pc": 28, "hex": "00100513", "pre": [0, 15], "taken": false, "asm": "li x10, 1", "post": [0, 15], "say": "Put 1 into x10 (the word for 'pass').", "npc": 32}, {"n": 20, "pc": 32, "hex": "000102b7", "pre": [0, 15], "taken": false, "asm": "lui x5, 0x10", "post": [0, 15], "say": "Build the address 0xFFF0 in x5 (step 1 of 2).", "npc": 36}, {"n": 21, "pc": 36, "hex": "ff028293", "pre": [0, 15], "taken": false, "asm": "addi x5, x5, -16", "post": [0, 15], "say": "Build the address 0xFFF0 in x5 (step 2 of 2).", "npc": 40}, {"n": 22, "pc": 40, "hex": "00a2a023", "pre": [0, 15], "taken": false, "asm": "sw x10, 0(x5)", "post": [0, 15], "say": "Write 1 to address 0xFFF0. The test bench reads this as 'program finished, passed'. (Then the CPU just waits here forever.)", "npc": 44}], F=[{"label": "Just started KernEdit. An empty page.", "rows": ["   1", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit  Welcome to KernEdit. Try: ^O readme.txt", " [no name]                                                       Ln 1 Col 1  1L"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0], "cx": 5, "cy": 0}, {"label": "Typed: Hello, RISC-V!", "rows": ["   1 Hello, RISC-V!", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit", " [no name] [+]                                                  Ln 1 Col 15  1L"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0], "cx": 19, "cy": 0}, {"label": "Pressed Enter and typed a second line", "rows": ["   1 Hello, RISC-V!", "   2 second line", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit", " [no name] [+]                                                  Ln 2 Col 12  2L"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0], "cx": 16, "cy": 1}, {"label": "Pressed Up: the cursor moves to line 1", "rows": ["   1 Hello, RISC-V!", "   2 second line", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit", " [no name] [+]                                                  Ln 1 Col 12  2L"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0], "cx": 16, "cy": 0}, {"label": "Pressed Backspace: deletes one letter", "rows": ["   1 Hello, RIS-V!", "   2 second line", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit", " [no name] [+]                                                  Ln 1 Col 11  2L"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0], "cx": 15, "cy": 0}, {"label": "Pressed Ctrl+S, which asks for a file name", "rows": ["   1 Hello, RIS-V!", "   2 second line", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit", " Save as:"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0], "cx": 10, "cy": 24}, {"label": "Typed notes.txt and Enter: saved in memory", "rows": ["   1 Hello, RIS-V!", "   2 second line", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit  Saved 25 bytes", " notes.txt                                                      Ln 1 Col 11  2L"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0], "cx": 15, "cy": 0}, {"label": "Pressed Ctrl+Q: quit", "rows": ["   1 Hello, RIS-V!", "   2 second line", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", "     ~", " ^S Save  ^O Open  ^Q Quit  Saved 25 bytes", "KernEdit exited.                                                Ln 1 Col 11  2L"], "rev": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 16], "cx": 0, "cy": 24}];
+let i=0,timer=null;
+const hex=(n,w=4)=>'0x'+n.toString(16).toUpperCase().padStart(w,'0');
+const $=id=>document.getElementById(id);
+// program table
+$('prog').innerHTML=[...new Map(S.map(s=>[s.pc,s])).values()].map(s=>`<tr id="p${s.pc}"><td>${hex(s.pc,2)}</td><td>${s.hex}</td><td>${s.asm}</td></tr>`).join('');
+// waveform
+function wave(){
+ const n=S.length,W=70,L=120,H=300,w=L+n*W;
+ let o=`<svg viewBox="0 0 ${w} ${H}" font-family="system-ui" font-size="12">`;
+ o+=`<rect id="hl" x="${L}" y="0" width="${W}" height="${H}" fill="var(--hi)"/>`;
+ const lab=(y,t)=>`<text x="4" y="${y}" fill="currentColor">${t}</text>`;
+ o+=lab(30,'Clock')+lab(100,'Address (PC)')+lab(160,'Instruction')+lab(220,'x1 countdown')+lab(275,'x2 total');
+ // clock
+ let d=`M${L},45`;for(let k=0;k<n;k++){const x=L+k*W;d+=` L${x},15 L${x+W/2},15 L${x+W/2},45 L${x+W},45`}
+ o+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+ const bus=(y,txt,key,fillchg)=>{let s='';for(let k=0;k<n;k++){const x=L+k*W;const t=txt(S[k]);const prev=k?txt(S[k-1]):null;
+   s+=`<rect x="${x+2}" y="${y-14}" width="${W-4}" height="28" rx="6" fill="none" stroke="currentColor" opacity=".6"/><text x="${x+W/2}" y="${y+4}" text-anchor="middle" fill="currentColor">${t}</text>`}return s};
+ o+=bus(95,s=>hex(s.pc,2));
+ o+=bus(155,s=>s.asm.split(' ')[0]);
+ o+=bus(215,s=>s.post[0]);
+ o+=bus(270,s=>s.post[1]);
+ for(let k=0;k<n;k++)o+=`<text x="${L+k*W+W/2}" y="${H-2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="10">tick ${k+1}</text>`;
+ return o+'</svg>';
+}
+$('wave').innerHTML=wave();
+$('wave').style.overflowX='auto';$('wave').firstChild.style.minWidth='1400px';
+function show(){
+ const s=S[i];
+ $('stepno').textContent=`Tick ${i+1} of ${S.length}`;
+ $('say').innerHTML=`<code>${s.asm}</code>: ${s.say}`;
+ const set=(id,v,ch)=>{const e=$(id);e.querySelector('b').textContent=v;e.classList.toggle('chg',ch)};
+ set('rpc',hex(s.pc,2),false);
+ set('rx1',s.post[0],s.post[0]!==s.pre[0]);set('rx2',s.post[1],s.post[1]!==s.pre[1]);
+ const stored=S.slice(0,i+1).some(t=>t.pc===0x18)?'Memory at 0x400 = 15 (the answer)':'Memory at 0x400 is still empty';
+ $('mem').textContent=stored+(S.slice(0,i+1).some(t=>t.pc===0x28)?'. Address 0xFFF0 = 1 (the "I finished and passed" signal).':'.');
+ document.querySelectorAll('.prog tr').forEach(r=>r.classList.toggle('cur',r.id==='p'+s.pc));
+ $('hl').setAttribute('x',120+i*70);
+ const sc=$('wave');const x=120+i*70; sc.scrollLeft=Math.max(0,x-sc.clientWidth/2);
+}
+$('b0').onclick=()=>{stop();i=0;show()};$('b1').onclick=()=>{stop();i=Math.max(0,i-1);show()};$('b2').onclick=()=>{stop();i=Math.min(S.length-1,i+1);show()};
+function stop(){if(timer){clearInterval(timer);timer=null;$('bp').textContent='▶ Play'}}
+$('bp').onclick=()=>{if(timer){stop();return}if(i>=S.length-1)i=0;show();$('bp').textContent='⏸ Pause';timer=setInterval(()=>{if(i>=S.length-1){stop();return}i++;show()},900)};
+show();
+// KernEdit
+let j=0,kt=null;
+function kshow(){
+ const f=F[j];$('kno').textContent=`Step ${j+1} of ${F.length}`;$('klab').textContent=f.label;
+ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ let out='';
+ for(let y=0;y<25;y++){let r=(f.rows[y]||'').padEnd(80,' ');
+  let line='';for(let x=0;x<80;x++){let c=esc(r[x]);const cur=(x===f.cx&&y===f.cy);
+   const rv=(y===24||y===23&&false);
+   if(cur)line+=`<span class="cur">${c}</span>`;else if(y===24)line+=`<span class="rv">${c}</span>`;else line+=c}
+  out+=line+'\n'}
+ $('term').innerHTML=out;
+}
+function kstop(){if(kt){clearInterval(kt);kt=null;$('kp').textContent='▶ Play'}}
+$('k1').onclick=()=>{kstop();j=Math.max(0,j-1);kshow()};$('k2').onclick=()=>{kstop();j=Math.min(F.length-1,j+1);kshow()};
+$('kp').onclick=()=>{if(kt){kstop();return}if(j>=F.length-1)j=0;kshow();$('kp').textContent='⏸ Pause';kt=setInterval(()=>{if(j>=F.length-1){kstop();return}j++;kshow()},1500)};
+kshow();
+</script></body></html>
